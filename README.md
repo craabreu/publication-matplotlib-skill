@@ -4,6 +4,24 @@ Create consistent, publication-quality scientific figures with native
 Matplotlib style sheets and minimal per-figure formatting. The agent
 instructions live in `SKILL.md`; detailed guidance is in `references/`.
 
+## Install from GitHub
+
+Clone directly into your Claude Code skills directory. The target folder must be
+named `publication-matplotlib` to match the skill `name` in `SKILL.md`:
+
+```bash
+# Personal (all projects)
+git clone https://github.com/craabreu/publication-matplotlib-skill \
+    ~/.claude/skills/publication-matplotlib
+
+# Project-scoped (this repo only)
+git clone https://github.com/craabreu/publication-matplotlib-skill \
+    .claude/skills/publication-matplotlib
+```
+
+Then start a new Claude Code session and verify with `/skills`. See below for
+copying from a local checkout instead.
+
 ## Install as a Claude Code skill
 
 A skill is a folder containing `SKILL.md`. Install it for your user account
@@ -63,3 +81,7 @@ python examples/example_plot.py
 Writes `examples/example_output.pdf` and `.png` — a two-panel, double-column
 figure demonstrating the styling, distinct color+marker encoding, an
 uncertainty band, panel labels, and multi-format export.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

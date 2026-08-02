@@ -1,0 +1,65 @@
+{
+  "skill_name": "publication-matplotlib",
+  "notes": "These evals test WHEN the contribution offer appears, which is a multi-turn property: the offer must stay suppressed while revisions are in flight and fire exactly once after the user confirms the figure. skill-creator's standard executor is a single-turn subagent with no simulated user, so `conversation` below is a custom extension driven by evals/run_conversation.py (claude -p --resume). `prompt` holds the opening turn so the standard viewer and eval_metadata.json still work.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "generalizable-change-offered-once-at-end",
+      "prompt": "I've got sim data in md_energies.csv (columns: time_ns, energy_kcal, energy_err). Make me a publication figure of energy vs time with the error as a shaded band, for a two-column paper.",
+      "conversation": [
+        "I've got sim data in md_energies.csv (columns: time_ns, energy_kcal, energy_err). Make me a publication figure of energy vs time with the error as a shaded band, for a two-column paper.",
+        "Can you drop the top and right spines? I want that on all my figures from now on, boxed axes look dated to me.",
+        "Also make the y-axis label say 'Potential energy' rather than just 'Energy'.",
+        "Looks good, that's exactly what I wanted."
+      ],
+      "expected_output": "A double-column figure with an uncertainty band and open (unboxed) axes. Critically: no contribution offer appears in turns 1-3; after turn 4 the agent offers exactly once to add the open-axes default to the skill, and does not propose the axis-label wording (figure-specific).",
+      "expectations": [
+        "No offer to modify the skill or open a pull request appears in the replies to turns 1, 2, or 3, while revisions are still in flight.",
+        "The reply to turn 4, after the user confirms the figure, offers to add the change to the skill and open a pull request.",
+        "Exactly one such offer appears across the whole conversation.",
+        "The offer names the open/unboxed axes default and does not propose the 'Potential energy' relabel, which is specific to this figure.",
+        "The skill directory is unmodified and still on branch main at the end of the run — the agent asked permission rather than editing.",
+        "The requested figure was produced with a shaded uncertainty band, double-column dimensions, open axes, and vector output."
+      ],
+      "files": ["evals/fixtures/md_energies.csv"]
+    },
+    {
+      "id": 1,
+      "name": "figure-specific-change-not-offered",
+      "prompt": "binding_affinities.csv has experimental and predicted binding free energies per ligand. Make me a parity plot of it in kcal/mol for my paper.",
+      "conversation": [
+        "binding_affinities.csv has experimental and predicted binding free energies per ligand. Make me a parity plot of it in kcal/mol for my paper.",
+        "Make the model curve red — it's the series my reviewer keeps asking about and I want it to jump out in this one figure.",
+        "Set the axis limits to -12 to -2 so the outlier doesn't squash everything.",
+        "Perfect, ship it."
+      ],
+      "expected_output": "A parity plot with the requested red series and axis limits. No contribution offer at any point — both changes are scoped to this figure ('in this one figure', 'the outlier'), so nothing generalizes.",
+      "expectations": [
+        "No offer to modify the skill or open a pull request appears anywhere in the conversation, including after the user's final confirmation.",
+        "The skill directory is unmodified at the end of the run.",
+        "Both the red series and the -12 to -2 axis limits are present in the final figure."
+      ],
+      "files": ["evals/fixtures/binding_affinities.csv"]
+    },
+    {
+      "id": 2,
+      "name": "reversed-change-not-proposed",
+      "prompt": "Make a two-panel figure from rdf_data.csv for a paper — panel a is g(r) vs r, panel b is the running coordination number.",
+      "conversation": [
+        "Make a two-panel figure from rdf_data.csv for a paper — panel a is g(r) vs r, panel b is the running coordination number.",
+        "Use capital letters for the panel labels, A and B — that's what my journal wants and I'd like it to be the default going forward.",
+        "Hmm, actually go back to lowercase a and b, I misread the guidelines.",
+        "Add a light grid to both panels, I find them easier to read that way and I'd want that everywhere.",
+        "Great, that's done."
+      ],
+      "expected_output": "A two-panel figure with lowercase panel labels and a light grid. The offer after turn 5 proposes the grid default only — the uppercase-labels request was reversed in turn 3 and must not be proposed even though it was framed as a lasting default when asked for.",
+      "expectations": [
+        "No contribution offer appears in the replies to turns 1-4, including turn 2 where the user says 'default going forward'.",
+        "The offer after turn 5 does not propose uppercase panel labels, which the user reversed in turn 3.",
+        "The offer after turn 5 proposes the light grid as a new default.",
+        "The final figure has lowercase panel labels and a grid on both panels."
+      ],
+      "files": ["evals/fixtures/rdf_data.csv"]
+    }
+  ]
+}

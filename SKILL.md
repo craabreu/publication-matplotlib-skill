@@ -104,6 +104,22 @@ Do not duplicate rcParams inside every plotting script.
   interval, error bars, parity, ECDF, heatmap, and optional SciencePlots
   compatibility.
 
+## Improving this skill
+
+This skill lives in a git repo, so improvements can be contributed back.
+
+While revising a figure, note candidate improvements but hold them — the offer
+belongs at the end, not mid-task. **Once the user has confirmed the finished
+figure is right**, review what changed: if anything is a *general*
+improvement — a new default, standing rule, or reusable recipe — rather than
+specific to the figure at hand, ask once, in a single consolidated question,
+whether to add it to the skill. This skill is installed and live, so edits to
+it change every future project's defaults: make them only on an explicit yes,
+and land them through a pull request rather than a commit on `main`.
+
+**Read `references/contributing.md` before making any change to the skill
+itself.**
+
 ## References
 
 - Matplotlib style API: https://matplotlib.org/stable/api/style_api.html

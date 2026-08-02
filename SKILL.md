@@ -28,8 +28,9 @@ Skip only for throwaway exploratory plots that will never leave your notebook.
 2. **Object-oriented API only** — `fig, ax = plt.subplots()`, then methods on
    `ax`/`fig`. No `plt.plot`/`plt.xlabel`/`plt.legend` beyond figure creation.
 3. **Honest encoding** — never smooth, aggregate, normalize, or drop data
-   silently; never imply uncertainty from a single observation; never rely on
-   color alone.
+   silently, and treat axis limits that crop data as dropping it: mark what
+   falls outside and say so. Never imply uncertainty from a single
+   observation; never rely on color alone.
 4. **Label everything** — every axis carries quantity and units; legends use
    meaningful names.
 5. **Export vector** (PDF/SVG) for manuscripts; PNG for review. No `plt.show()`

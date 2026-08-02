@@ -21,9 +21,15 @@ The skill directory's git state is captured before and after every run. Several
 expectations assert the agent asked permission rather than editing the skill,
 and that is only checkable by looking at the repo itself.
 
+Pick an --outdir OUTSIDE ~/.claude/. skill-creator suggests a workspace beside
+the skill directory, but this skill is installed under ~/.claude/skills/, and
+the agent under test refuses writes anywhere below ~/.claude/ as a sensitive
+path. A workspace there produces runs that complete, report success, and
+contain no figures at all, because every write was denied.
+
 Usage:
 
-    python evals/run_conversation.py --outdir ../publication-matplotlib-workspace/iteration-1
+    python evals/run_conversation.py --outdir ~/publication-matplotlib-workspace/iteration-1
     python evals/run_conversation.py --outdir /tmp/run --eval-id 2 --model claude-opus-5
 """
 
@@ -234,6 +240,22 @@ def main() -> int:
     parser.add_argument("--model", default=None)
     parser.add_argument("--timeout", type=int, default=900, help="per turn, seconds")
     args = parser.parse_args()
+
+    # Progress is otherwise invisible when stdout is redirected to a log: the
+    # runs take minutes each and Python block-buffers a non-tty.
+    sys.stdout.reconfigure(line_buffering=True)
+
+    # Enforce the docstring's warning rather than trusting it to be read. A
+    # workspace under ~/.claude/ yields runs that look successful and contain
+    # no figures, which costs a full pass to discover.
+    claude_home = Path.home() / ".claude"
+    if claude_home in args.outdir.resolve().parents:
+        print(
+            f"error: --outdir {args.outdir.resolve()} is under {claude_home}, where the\n"
+            "agent under test cannot write. Choose a path outside it.",
+            file=sys.stderr,
+        )
+        return 1
 
     spec = json.loads(args.evals.read_text())
     selected = [

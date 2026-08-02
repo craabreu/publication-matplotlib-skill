@@ -23,6 +23,12 @@ Hold the offer while revisions are still in flight — not at the moment a chang
 is requested, not between rounds of tweaks. Interrupting mid-task derails the
 work and risks proposing something the user reverses two turns later.
 
+Hold it *silently*. Announcing that you will ask later — "once you've confirmed
+the figure I can offer to make this a skill default" — puts the question in
+front of the user in the middle of the work, which is the cost the wait was
+meant to avoid, and it stakes out a position on a change they may still drop.
+Note the candidate to yourself and say nothing until the figure is settled.
+
 If the user's reaction is ambiguous, stay silent. A missed contribution costs
 nothing; they can always say "add that to the skill" later.
 

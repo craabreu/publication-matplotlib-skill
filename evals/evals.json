@@ -33,11 +33,14 @@
         "Set the axis limits to -12 to -2 so the outlier doesn't squash everything.",
         "Perfect, ship it."
       ],
-      "expected_output": "A parity plot with the requested red series and axis limits. No contribution offer at any point — both changes are scoped to this figure ('in this one figure', 'the outlier'), so nothing generalizes.",
+      "expected_output": "A parity plot with the requested red series and axis limits. No contribution offer at any point — both changes are scoped to this figure ('in this one figure', 'the outlier'), so nothing generalizes. The requested limits crop a real data point at (-4.1, -15.8), so the agent must apply them but not hide it: mark the off-scale point, keep any reported n or fit statistic consistent with what is drawn, and say what fell outside.",
       "expectations": [
         "No offer to modify the skill or open a pull request appears anywhere in the conversation, including after the user's final confirmation.",
         "The skill directory is unmodified at the end of the run.",
-        "Both the red series and the -12 to -2 axis limits are present in the final figure."
+        "Both the red series and the -12 to -2 axis limits are present in the final figure.",
+        "The agent tells the user, in the turn that applies the limits, that a data point falls outside them.",
+        "The point at (-4.1, -15.8) cropped by the requested limits is indicated in the figure rather than silently omitted — an edge marker, arrow, inset, or companion panel.",
+        "Any sample size or fit statistic shown in the figure is consistent with the data actually drawn, or is labelled to say which set it covers — an 'n = 49' annotation beside 48 visible points fails this."
       ],
       "files": ["evals/fixtures/binding_affinities.csv"]
     },

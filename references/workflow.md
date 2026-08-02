@@ -105,6 +105,29 @@ def make_figure(data) -> matplotlib.figure.Figure:
 - Do not smooth, interpolate, aggregate, normalize, or omit data without making
   the transformation explicit in code and figure documentation.
 
+### Axis limits are a form of data selection
+
+Cropping the axes to exclude outliers is frequently the right call — one
+distant point can compress everything that matters into a thin band. But
+limits that cut data are a silent omission unless the reader can tell it
+happened, and a user asking for tighter limits is not the same as a user
+asking to hide a point. They usually want the bulk of the data legible and
+have not thought about what falls off the edge.
+
+When the requested limits would exclude data:
+
+- keep every reported statistic consistent with what is drawn, or label which
+  set it refers to — an "n = 49" annotation beside 48 visible points is wrong
+  either way;
+- mark what is excluded instead of dropping it silently: a marker pinned at
+  the axis edge with an arrow, an inset at full range, or a companion panel;
+- tell the user, in one sentence, what fell outside and how it is indicated.
+
+"Limits set to -12 to -2; one point at -15.8 is off-scale, marked with an
+arrow at the lower edge, and excluded from the fit statistics" costs a line
+and keeps the figure honest. Silently cropping costs the reader the ability
+to know it happened.
+
 ## 5. Keep formatting semantic and minimal
 
 The style sheets already configure fonts, ticks, spines, line widths, color
@@ -201,7 +224,8 @@ check:
 - font and marker sizes remain readable at manuscript scale;
 - color distinctions survive grayscale and color-vision deficiencies;
 - uncertainty is visible and described correctly;
-- axis limits do not mislead;
+- axis limits do not mislead, and any data they exclude is marked and
+  reported rather than silently cropped;
 - all panels follow the same visual conventions;
 - PDF/SVG text remains selectable where practical;
 - no warnings were emitted during plotting or saving.

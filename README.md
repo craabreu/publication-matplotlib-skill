@@ -82,6 +82,15 @@ Writes `examples/example_output.pdf` and `.png` — a two-panel, double-column
 figure demonstrating the styling, distinct color+marker encoding, an
 uncertainty band, panel labels, and multi-format export.
 
+## Contributing
+
+Pull requests are welcome. When a figure change you ask for turns out to be a
+general improvement — a new default, a standing rule, or a reusable recipe —
+Claude will offer, once the figure is finished, to fold it into the skill and
+open a PR on your behalf. Nothing is committed without your approval, and the
+change lands on `main` only when you merge it. The full procedure is in
+[`references/contributing.md`](references/contributing.md).
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).

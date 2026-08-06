@@ -45,11 +45,17 @@ are **both**:
 Generalizable: a new default (a style sheet value, a `use_publication_style`
 behavior), a standing rule ("always X"), a new plot recipe, or a correction to
 existing guidance. Not generalizable: anything naming a specific dataset,
-figure, series, axis range, or file.
+figure, series, axis range, or file. The bar is not "this user wants it every
+time" but "this is a reasonable default for anyone who installs this skill" —
+since a merged change ships to every future project on every machine that
+installs it, not just this one.
 
 - "drop the top/right spines on all my figures" → generalizable → candidate
 - "make the model curve red in figure 3" → figure-specific → ignore
 - "panel labels should be A, B, C not a, b, c" → generalizable → candidate
+- "always use viridis for my heatmaps" → a durable preference for this user,
+  but not obviously right for every user of the skill → surface it as a
+  candidate anyway and let the user decide; do not silently assume either way
 
 Consolidate the surviving candidates into **one** offer and **one** pull
 request — not one per change.
@@ -97,7 +103,10 @@ sees exactly what would be contributed:
 > Want me to add them to the skill and open a PR?
 
 If the user accepts only some of them, contribute only those. If they decline,
-do not raise it again in this session.
+do not raise it again in this session. Nothing about the decline is recorded
+anywhere the skill can see, so it is not remembered across sessions either —
+if the same kind of change comes up again in a future session, treat it as a
+fresh candidate rather than assuming an earlier "no" still applies.
 
 ## Choose the target file
 

@@ -19,7 +19,9 @@ plus high-resolution raster formats.
 - Revising a plot to meet journal specifications.
 - Reviewing a figure for clarity, honesty, and accessibility.
 
-Skip only for throwaway exploratory plots that will never leave your notebook.
+Skip only for throwaway exploratory plots that will never leave your notebook —
+if there is any chance the figure gets shared, saved, or shown to someone
+else, apply the skill.
 
 ## Non-negotiables
 

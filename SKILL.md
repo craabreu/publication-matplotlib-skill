@@ -1,5 +1,5 @@
 ---
-name: publication-matplotlib
+name: publication-matplotlib-skill
 description: Use when creating, revising, or reviewing scientific figures in Matplotlib for papers, journal manuscripts, reports, theses, posters, or presentations — whenever a plot must be publication-quality, reproducible, colorblind-safe, and consistently styled across figures. Keywords - matplotlib style sheet, mplstyle, single/double-column figure size, vector PDF/SVG export, multi-panel labels, error bars, uncertainty bands, parity plot, ECDF.
 ---
 

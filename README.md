@@ -7,16 +7,17 @@ instructions live in `SKILL.md`; detailed guidance is in `references/`.
 ## Install from GitHub
 
 Clone directly into your Claude Code skills directory. The target folder must be
-named `publication-matplotlib` to match the skill `name` in `SKILL.md`:
+named `publication-matplotlib-skill` to match the skill `name` in `SKILL.md`
+(a plain `git clone` already produces that name, so no renaming is needed):
 
 ```bash
 # Personal (all projects)
 git clone https://github.com/craabreu/publication-matplotlib-skill \
-    ~/.claude/skills/publication-matplotlib
+    ~/.claude/skills/publication-matplotlib-skill
 
 # Project-scoped (this repo only)
 git clone https://github.com/craabreu/publication-matplotlib-skill \
-    .claude/skills/publication-matplotlib
+    .claude/skills/publication-matplotlib-skill
 ```
 
 Then start a new Claude Code session and verify with `/skills`. See below for
@@ -30,19 +31,19 @@ A skill is a folder containing `SKILL.md`. Install it for your user account
 **Personal (all projects):**
 
 ```bash
-mkdir -p ~/.claude/skills/publication-matplotlib
-cp -R ./* ~/.claude/skills/publication-matplotlib/
+mkdir -p ~/.claude/skills/publication-matplotlib-skill
+cp -R ./* ~/.claude/skills/publication-matplotlib-skill/
 ```
 
 **Project-scoped (this repo only), checked in for your team:**
 
 ```bash
-mkdir -p .claude/skills/publication-matplotlib
-cp -R ./* .claude/skills/publication-matplotlib/
+mkdir -p .claude/skills/publication-matplotlib-skill
+cp -R ./* .claude/skills/publication-matplotlib-skill/
 ```
 
 The folder name must match the skill `name` in `SKILL.md`
-(`publication-matplotlib`). Restart Claude Code (or start a new session) and it
+(`publication-matplotlib-skill`). Restart Claude Code (or start a new session) and it
 will pick up the skill automatically; Claude reads `SKILL.md`'s `description` to
 decide when to apply it. Verify with `/skills` or by asking Claude to list
 available skills.

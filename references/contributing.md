@@ -45,17 +45,21 @@ are **both**:
 Generalizable: a new default (a style sheet value, a `use_publication_style`
 behavior), a standing rule ("always X"), a new plot recipe, or a correction to
 existing guidance. Not generalizable: anything naming a specific dataset,
-figure, series, axis range, or file. The bar is not "this user wants it every
-time" but "this is a reasonable default for anyone who installs this skill" —
-since a merged change ships to every future project on every machine that
-installs it, not just this one.
+figure, series, axis range, or file.
 
-- "drop the top/right spines on all my figures" → generalizable → candidate
-- "make the model curve red in figure 3" → figure-specific → ignore
-- "panel labels should be A, B, C not a, b, c" → generalizable → candidate
-- "always use viridis for my heatmaps" → a durable preference for this user,
-  but not obviously right for every user of the skill → surface it as a
-  candidate anyway and let the user decide; do not silently assume either way
+This test is about **form, not merit**. It asks whether the change is stated
+as a general rule or as a fact about one figure — not whether it would be a
+good default for everyone. That second judgment is the user's, and they make
+it twice: when they answer the offer, and again when they merge the pull
+request. Do not pre-empt either by filtering out changes you personally judge
+too opinionated; a candidate that clears the form test gets surfaced.
+
+- "drop the top/right spines on all my figures" → general rule → candidate
+- "make the model curve red in figure 3" → about one figure → ignore
+- "panel labels should be A, B, C not a, b, c" → general rule → candidate
+- "always use viridis for my heatmaps" → general rule → candidate, even
+  though reasonable people would pick a different default; that call is the
+  user's to make at the offer, not yours to make by staying silent
 
 Consolidate the surviving candidates into **one** offer and **one** pull
 request — not one per change.

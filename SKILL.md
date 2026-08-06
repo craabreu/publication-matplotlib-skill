@@ -28,7 +28,11 @@ else, apply the skill.
 1. **Style comes from the shared style sheets**, not per-figure rcParams. Load
    the base style + one size preset before creating a figure.
 2. **Object-oriented API only** — `fig, ax = plt.subplots()`, then methods on
-   `ax`/`fig`. No `plt.plot`/`plt.xlabel`/`plt.legend` beyond figure creation.
+   `ax`/`fig`. No stateful `pyplot` call that draws, labels, or lays out on the
+   current figure/axes (`plt.plot`, `plt.xlabel`, `plt.legend`, `plt.suptitle`,
+   `plt.tight_layout`); use the `ax`/`fig` method instead. `pyplot` remains fine
+   for what has no object equivalent: `plt.subplots`, `plt.style.use`,
+   `plt.rcParams`, `plt.close`.
 3. **Honest encoding** — never smooth, aggregate, normalize, or drop data
    silently, and treat axis limits that crop data as dropping it: mark what
    falls outside and say so. Never imply uncertainty from a single

@@ -78,9 +78,16 @@ ax.plot(x, y)
 ax.set(xlabel="Time (ns)", ylabel="Free energy (kcal mol$^{-1}$)")
 ```
 
-Do not use stateful `pyplot` calls (`plt.plot`, `plt.xlabel`, `plt.legend`)
-except for style loading and figure creation. Return the `Figure` from reusable
-plotting functions:
+The rule is about what the call *does*, not which module it comes from: avoid
+any `pyplot` function that draws, labels, or lays out on the implicit current
+figure or axes — `plt.plot`, `plt.xlabel`, `plt.legend`, `plt.suptitle`,
+`plt.tight_layout`, `plt.xlim` — because it silently depends on which figure
+happens to be current. Reach for the `ax`/`fig` method instead
+(`fig.suptitle`, `ax.set_xlim`). `pyplot` entry points with no object
+equivalent stay fine: `plt.subplots`, `plt.style.use`, `plt.rcParams`,
+`plt.close`.
+
+Return the `Figure` from reusable plotting functions:
 
 ```python
 def make_figure(data) -> matplotlib.figure.Figure:
@@ -113,6 +120,15 @@ limits that cut data are a silent omission unless the reader can tell it
 happened, and a user asking for tighter limits is not the same as a user
 asking to hide a point. They usually want the bulk of the data legible and
 have not thought about what falls off the edge.
+
+The ordinary case is not either pole: it is a bare "crop the y-axis to -5 to
+5" that happens to clip a point, with nothing said about the point at all.
+Silence there is not permission to drop it. Carry out the crop as asked — it
+is their figure and the request is usually right — and apply the steps below
+anyway, then say what happened in one sentence. Ask first only when marking
+the excluded data is itself in tension with the request (for example, the
+user asked for a clean axis with no annotations); otherwise just do it and
+report.
 
 When the requested limits would exclude data:
 
